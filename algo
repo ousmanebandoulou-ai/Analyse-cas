@@ -1,0 +1,51 @@
+ALGORITHME Analyse_Phrase
+
+VARIABLES
+    nb_caracteres : ENTIER      // Compteur pour la longueur de la phrase
+    nb_mots : ENTIER           // Compteur pour le nombre de mots
+    nb_voyelles : ENTIER       // Compteur pour le nombre de voyelles
+    caractere : CARACTÈRE      // Pour stocker le caractère lu
+    caractere_precedent : CARACTÈRE  // Pour mémoriser le caractère précédent
+    voyelles : CHAÎNE         // Liste des voyelles à vérifier
+
+DÉBUT
+    // Initialisation des compteurs
+    nb_caracteres ← 0
+    nb_mots ← 1  // On commence à 1 car le dernier mot n'est pas suivi d'un espace
+    nb_voyelles ← 0
+    caractere_precedent ← ''
+    voyelles ← "aeiouAEIOU"
+
+    // Message d'instruction pour l'utilisateur
+    ÉCRIRE "Entrez votre phrase (terminée par un point) : "
+    LIRE caractere
+
+    // Traitement de la phrase caractère par caractère
+    TANT QUE caractere ≠ "." FAIRE
+        // Incrémentation du nombre de caractères
+        nb_caracteres ← nb_caracteres + 1
+
+        // Vérification si le caractère est une voyelle
+        SI caractere DANS voyelles ALORS
+            nb_voyelles ← nb_voyelles + 1
+        FIN SI
+
+        // Vérification si le caractère est un espace pour compter les mots
+        SI (caractere = " ") ET (caractere_precedent ≠ " ") ALORS
+            nb_mots ← nb_mots + 1
+        FIN SI
+
+        // Mémorisation du caractère actuel
+        caractere_precedent ← caractere
+
+        // Lecture du caractère suivant
+        LIRE caractere
+    FIN TANT QUE
+
+    // Affichage des résultats
+    ÉCRIRE "Résultats de l'analyse :"
+    ÉCRIRE "Nombre de caractères : ", nb_caracteres
+    ÉCRIRE "Nombre de mots : ", nb_mots
+    ÉCRIRE "Nombre de voyelles : ", nb_voyelles
+
+FIN
